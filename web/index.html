@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2b">
+  <title>SYNTRA AI BALENFER</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="mark">S</div>
+      <div>
+        <h1>SYNTRA AI BALENFER</h1>
+        <p>Unified AI workspace · v0.1.0</p>
+      </div>
+      <span class="status">DEMO</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">SYNTRA GROUP</p>
+      <h2>Một không gian cho nhiều tác vụ AI.</h2>
+      <p class="sub">Trò chuyện, học tập và hỗ trợ lập trình trong một giao diện.</p>
+    </section>
+
+    <section class="panel" aria-label="AI chat">
+      <div id="messages" class="messages" aria-live="polite">
+        <div class="bubble assistant">Xin chào. Đây là giao diện thử nghiệm SYNTRA AI BALENFER. Phiên bản này đang sử dụng phản hồi demo, chưa kết nối mô hình AI thật.</div>
+      </div>
+      <form id="chat-form">
+        <label for="mode">Chế độ</label>
+        <select id="mode">
+          <option value="general">Tổng quát</option>
+          <option value="coding">Lập trình</option>
+          <option value="study">Học tập</option>
+        </select>
+        <div class="composer">
+          <input id="message" maxlength="4000" placeholder="Nhập tin nhắn..." autocomplete="off" required>
+          <button type="submit">Gửi</button>
+        </div>
+        <p id="notice" class="notice">API mặc định: http://127.0.0.1:8000</p>
+      </form>
+    </section>
+    <footer>© SYNTRA GROUP · SYNTRA AI BALENFER</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
