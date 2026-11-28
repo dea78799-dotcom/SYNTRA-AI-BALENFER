@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b2b">
+  <meta name="description" content="SYNTRA AI BALENFER — giao diện thử nghiệm trợ lý AI độc lập của SYNTRA GROUP.">
   <title>SYNTRA AI BALENFER</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -13,20 +14,26 @@
       <div class="mark">S</div>
       <div>
         <h1>SYNTRA AI BALENFER</h1>
-        <p>Unified AI workspace · v0.1.0</p>
+        <p>Unified AI workspace · v0.2.0 preview</p>
       </div>
       <span class="status">DEMO</span>
     </header>
 
     <section class="intro">
-      <p class="eyebrow">SYNTRA GROUP</p>
+      <p class="eyebrow">SYNTRA GROUP · INDEPENDENT PROJECT</p>
       <h2>Một không gian cho nhiều tác vụ AI.</h2>
       <p class="sub">Trò chuyện, học tập và hỗ trợ lập trình trong một giao diện.</p>
     </section>
 
+    <section class="notice-panel" aria-label="Thông báo quan trọng">
+      <strong>Bản thử nghiệm — chưa phải dịch vụ AI thương mại.</strong>
+      <p>Hiện tại hệ thống chỉ dùng phản hồi demo, chưa kết nối OpenAI, Gemini hay mô hình AI thật. Không nhập mật khẩu, thông tin thanh toán, dữ liệu cá nhân nhạy cảm hoặc tài liệu bí mật.</p>
+      <p>Trong các phiên bản AI thật, câu trả lời có thể sai hoặc thiếu. Hãy kiểm chứng thông tin quan trọng; công cụ không thay thế tư vấn chuyên môn.</p>
+    </section>
+
     <section class="panel" aria-label="AI chat">
       <div id="messages" class="messages" aria-live="polite">
-        <div class="bubble assistant">Xin chào. Đây là giao diện thử nghiệm SYNTRA AI BALENFER. Phiên bản này đang sử dụng phản hồi demo, chưa kết nối mô hình AI thật.</div>
+        <div class="bubble assistant">Xin chào. Đây là giao diện thử nghiệm SYNTRA AI BALENFER. Phản hồi hiện tại là demo, chưa được tạo bởi mô hình AI thật.</div>
       </div>
       <form id="chat-form">
         <label for="mode">Chế độ</label>
@@ -42,7 +49,7 @@
         <p id="notice" class="notice">API mặc định: http://127.0.0.1:8000</p>
       </form>
     </section>
-    <footer>© SYNTRA GROUP · SYNTRA AI BALENFER</footer>
+    <footer>© SYNTRA GROUP · SYNTRA AI BALENFER · Bản thử nghiệm</footer>
   </main>
   <script src="app.js"></script>
 </body>
