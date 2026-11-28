@@ -1,15 +1,17 @@
 # SYNTRA AI BALENFER
 
-**Version:** 0.2.4 preview  
+**Version:** 0.3.0 preview  
 **Status:** Early prototype — not a public commercial service  
 **Platforms:** Responsive Web + Android client planned  
 **Backend:** Python + FastAPI
 
 ## Current scope
 - Responsive chat workspace with a mobile-first layout, multiline composer, mode selection, demo status, and clear-chat action.
-- Chat UI loading, connection-error, empty-state, and character-counter states.
-- FastAPI health endpoint and chat endpoint.
-- Provider-neutral AI adapter interface.
+- FastAPI health endpoint and versioned chat endpoint.
+- Strict chat request validation: trimmed message, 4,000-character maximum, and supported modes only.
+- Validation errors do not echo submitted message values.
+- Stable response contract and generated OpenAPI documentation.
+- Provider-neutral AI adapter interface; DemoProvider only.
 - Safe configuration through environment variables.
 - Automated backend API and static web-contract tests.
 - AI safety, privacy-by-design, and legal-readiness planning documents.
@@ -43,7 +45,7 @@ python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload
-```
+``
 Open `http://127.0.0.1:8000/health` and `http://127.0.0.1:8000/docs`.
 
 ## Run web client
@@ -55,7 +57,7 @@ cd backend
 pip install -r requirements-dev.txt
 python -m pytest -q
 python -m compileall -q app tests
-```
+``
 
 ## Safety and legal readiness
 Read these internal drafts before planning any public release:
@@ -88,5 +90,6 @@ These documents are planning drafts, not legal advice or final terms. A disclaim
 - v0.2.2 preview: local model candidate selection and test gates; no real model integration.
 - v0.2.3 preview: Vivo Y04 target profile and conservative on-device evaluation plan; no model download or runtime integration.
 - v0.2.4 preview: redesigned responsive AI Chat interface and static web-contract tests; still DemoProvider only.
-- Next: browser-level manual check on Android and continued backend/UI integration review.
+- v0.3.0 preview: hardened FastAPI chat contract, strict input validation, privacy-conscious validation errors, and expanded automated tests.
+- Next: backend hosting and Android browser/API integration review; real AI remains disabled until resource, safety, privacy, and cost gates are passed.
 - Public launch: only after safety, security, legal, age, operational, and adult-supervisor review.
