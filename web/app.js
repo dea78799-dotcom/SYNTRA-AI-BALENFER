@@ -7,7 +7,6 @@ const notice = document.querySelector("#notice");
 const charCount = document.querySelector("#char-count");
 const sendButton = document.querySelector("#send-button");
 const newChatButton = document.querySelector("#new-chat");
-const welcomeMarkup = messages.innerHTML;
 
 function scrollToLatest() {
   messages.scrollTop = messages.scrollHeight;
@@ -37,8 +36,39 @@ function setBusy(isBusy) {
   form.setAttribute("aria-busy", String(isBusy));
 }
 
+function renderWelcome() {
+  const card = document.createElement("div");
+  card.className = "welcome-card";
+  const symbol = document.createElement("div");
+  symbol.className = "welcome-symbol";
+  symbol.textContent = "✦";
+  const title = document.createElement("h3");
+  title.textContent = "Bạn muốn bắt đầu từ đâu?";
+  const description = document.createElement("p");
+  description.textContent = "Gửi một tin nhắn để thử giao diện SYNTRA AI BALENFER.";
+  const suggestions = document.createElement("div");
+  suggestions.className = "suggestions";
+  suggestions.setAttribute("aria-label", "Gợi ý câu hỏi");
+  const prompts = [
+    ["Học Python cơ bản", "Giải thích Python cho người mới bắt đầu."],
+    ["Sửa lỗi code", "Giúp mình tìm lỗi trong đoạn code Python."],
+    ["Lập kế hoạch học tập", "Lập kế hoạch học lập trình trong 7 ngày."]
+  ];
+  for (const [label, prompt] of prompts) {
+    const button = document.createElement("button");
+    button.className = "suggestion";
+    button.type = "button";
+    button.dataset.prompt = prompt;
+    button.textContent = label;
+    suggestions.appendChild(button);
+  }
+  card.append(symbol, title, description, suggestions);
+  messages.appendChild(card);
+}
+
 function resetChat() {
-  messages.innerHTML = welcomeMarkup;
+  messages.replaceChildren();
+  renderWelcome();
   notice.textContent = "Demo Provider · Chưa phải AI thật";
   input.value = "";
   updateCounter();
