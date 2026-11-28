@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "milestone": "0.2.2",
+  "default_provider": "demo",
+  "real_provider_enabled": false,
+  "candidates": [
+    {
+      "id": "qwen3-0.6b",
+      "repository": "Qwen/Qwen3-0.6B",
+      "gguf_repository": "Qwen/Qwen3-0.6B-GGUF",
+      "license": "Apache-2.0",
+      "parameters": "0.6B",
+      "role": "primary_local_prototype_candidate",
+      "status": "evaluation_only",
+      "official_model_card": "https://huggingface.co/Qwen/Qwen3-0.6B",
+      "official_gguf": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF",
+      "runtime_integrated": false,
+      "production_approved": false
+    },
+    {
+      "id": "qwen3-1.7b",
+      "repository": "Qwen/Qwen3-1.7B",
+      "license": "Apache-2.0",
+      "parameters": "1.7B",
+      "role": "quality_comparison_candidate",
+      "status": "evaluation_only",
+      "official_model_card": "https://huggingface.co/Qwen/Qwen3-1.7B",
+      "runtime_integrated": false,
+      "production_approved": false
+    }
+  ]
+}
