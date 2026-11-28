@@ -1,16 +1,17 @@
 # SYNTRA AI BALENFER
 
-**Version:** 0.2.3 preview  
+**Version:** 0.2.4 preview  
 **Status:** Early prototype — not a public commercial service  
 **Platforms:** Responsive Web + Android client planned  
 **Backend:** Python + FastAPI
 
 ## Current scope
-- Responsive web interface with a visible demo and AI-limitations notice.
+- Responsive chat workspace with a mobile-first layout, multiline composer, mode selection, demo status, and clear-chat action.
+- Chat UI loading, connection-error, empty-state, and character-counter states.
 - FastAPI health endpoint and chat endpoint.
 - Provider-neutral AI adapter interface.
 - Safe configuration through environment variables.
-- Automated API tests.
+- Automated backend API and static web-contract tests.
 - AI safety, privacy-by-design, and legal-readiness planning documents.
 - Provider registry with real providers disabled by default.
 - SQLite daily budget ledger foundation (not connected to paid model calls).
@@ -46,7 +47,7 @@ uvicorn app.main:app --reload
 Open `http://127.0.0.1:8000/health` and `http://127.0.0.1:8000/docs`.
 
 ## Run web client
-Open `web/index.html` in a browser. Set `API_BASE` in `web/app.js` if the API is hosted elsewhere. The default address is local development only.
+Open `web/index.html` in a browser. Set `window.SYNTRA_API_BASE` before loading `app.js` if the API is hosted elsewhere. The default address is local development only.
 
 ## Test
 ```bash
@@ -86,5 +87,6 @@ These documents are planning drafts, not legal advice or final terms. A disclaim
 - v0.2.1 preview: provider registry, budget ledger foundation, and data inventory.
 - v0.2.2 preview: local model candidate selection and test gates; no real model integration.
 - v0.2.3 preview: Vivo Y04 target profile and conservative on-device evaluation plan; no model download or runtime integration.
-- Next: confirm the phone's exact RAM/storage variant, then decide whether a short local test is reasonable.
+- v0.2.4 preview: redesigned responsive AI Chat interface and static web-contract tests; still DemoProvider only.
+- Next: browser-level manual check on Android and continued backend/UI integration review.
 - Public launch: only after safety, security, legal, age, operational, and adult-supervisor review.
