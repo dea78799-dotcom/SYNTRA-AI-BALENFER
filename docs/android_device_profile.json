@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "device": "vivo Y04",
+  "android_version": "Android 14",
+  "os_skin": "Funtouch OS 14",
+  "chipset": "T7225",
+  "cpu_cores": 8,
+  "official_ram_storage_variants": [
+    "4GB+64GB",
+    "4GB+128GB",
+    "6GB+128GB"
+  ],
+  "user_variant_confirmed": false,
+  "model_tested_on_device": false,
+  "model_download_authorized": false,
+  "candidate_model": {
+    "id": "qwen3-0.6b",
+    "quantization": "Q4_0",
+    "repository": "ggml-org/Qwen3-0.6B-GGUF",
+    "file_size_approx_mb": 429,
+    "runtime_memory_estimate_mb": null,
+    "runtime_tested": false
+  },
+  "runtime": {
+    "name": "llama.cpp",
+    "android_supported": true,
+    "integration_status": "research_only",
+    "documentation": "https://github.com/ggml-org/llama.cpp/blob/master/docs/android.md"
+  }
+}
