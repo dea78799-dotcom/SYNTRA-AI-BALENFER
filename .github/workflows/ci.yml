@@ -41,5 +41,8 @@ jobs:
       - name: Compile Python files
         run: python -m compileall -q app tests
 
+      - name: Check web JavaScript syntax
+        run: node --check ../web/app.js
+
       - name: Run API tests
         run: python -m pytest -q
