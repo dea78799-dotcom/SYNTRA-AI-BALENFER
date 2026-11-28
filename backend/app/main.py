@@ -1,17 +1,20 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Literal
 
 from .config import get_settings
 from .provider_registry import create_provider
 
+VERSION = "0.3.0"
 settings = get_settings()
 
 app = FastAPI(
     title="SYNTRA AI BALENFER API",
-    version="0.2.1",
-    description="Prototype API with provider isolation and cost-control foundations.",
+    version=VERSION,
+    description="Versioned prototype API with provider isolation and privacy-conscious validation.",
 )
 
 app.add_middleware(
@@ -22,8 +25,8 @@ app.add_middleware(
     allow_headers=["Content-Type"],
 )
 
-# The registry currently permits only the deterministic demo adapter.
-# Real provider adapters are not implemented or enabled in this milestone.
+# Only the deterministic demo adapter is available in this milestone.
+# Real model providers remain disabled and are not contacted.
 try:
     provider = create_provider(
         settings.ai_provider,
@@ -34,7 +37,13 @@ except ValueError as exc:
 
 
 class ChatRequest(BaseModel):
-    message: str = Field(min_length=1, max_length=4000)
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    message: str = Field(
+        min_length=1,
+        max_length=4000,
+        description="User message, trimmed and limited to 4,000 characters.",
+    )
     mode: Literal["general", "coding", "study"] = "general"
 
 
@@ -44,11 +53,25 @@ class ChatResponse(BaseModel):
     demo: bool
 
 
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request, exc: RequestValidationError):
+    # Do not echo submitted values in validation responses.
+    safe_errors = [
+        {
+            "loc": list(error.get("loc", ())),
+            "msg": error.get("msg", "Invalid value"),
+            "type": error.get("type", "value_error"),
+        }
+        for error in exc.errors()
+    ]
+    return JSONResponse(status_code=422, content={"detail": safe_errors})
+
+
 @app.get("/")
 def root():
     return {
         "name": "SYNTRA AI BALENFER",
-        "version": "0.2.1",
+        "version": VERSION,
         "provider": provider.name,
         "demo": provider.is_demo,
     }
@@ -58,7 +81,7 @@ def root():
 def health():
     return {
         "status": "ok",
-        "version": "0.2.1",
+        "version": VERSION,
         "provider": provider.name,
         "demo": provider.is_demo,
     }
