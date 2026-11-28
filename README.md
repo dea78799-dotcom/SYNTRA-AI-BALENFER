@@ -1,6 +1,6 @@
 # SYNTRA AI BALENFER
 
-**Version:** 0.2.0 preview  
+**Version:** 0.2.1 preview  
 **Status:** Early prototype — not a public commercial service  
 **Platforms:** Responsive Web + Android client planned  
 **Backend:** Python + FastAPI
@@ -12,8 +12,15 @@
 - Safe configuration through environment variables.
 - Automated API tests.
 - Initial AI safety, privacy-by-design, and legal-readiness documentation.
+- Provider registry with real providers disabled by default.
+- SQLite daily budget reservation ledger foundation (not yet connected to a paid provider).
+- Data inventory and future provider-transfer register.
 
 > The chat endpoint still uses a clearly labeled demo adapter. It does not connect to OpenAI, Gemini, or another real AI model. The current milestone does not add accounts, persistent chat history, file uploads, payments, or a public deployment.
+
+## Cost and provider configuration
+
+Copy `backend/.env.example` to `.env` and review the values before running. `AI_PROVIDER=demo` and `REAL_PROVIDERS_ENABLED=false` are the only supported configuration in this milestone. The SQLite budget ledger is a tested foundation but is not yet wired to a paid model call. Do not treat it as a provider-side spending cap.
 
 ## Run backend
 ```bash
@@ -46,6 +53,8 @@ Read these internal drafts before planning any public release:
 - [Versioned compliance checklist](docs/COMPLIANCE.md)
 - [Crisis safety scenario plan](docs/CRISIS_TEST_PLAN.md)
 - [Synthetic crisis fixtures](docs/crisis_scenarios.json)
+- [Data inventory](docs/DATA_INVENTORY.md)
+- [Cost-control design](docs/COST_CONTROL.md)
 
 These documents are planning drafts, not legal advice or final terms. A disclaimer does not eliminate legal responsibility. A qualified legal professional and an adult responsible for the project must review the actual service, data flows, provider contracts, and launch obligations before public or paid release.
 
