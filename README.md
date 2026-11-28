@@ -43,6 +43,9 @@ Read these internal drafts before planning any public release:
 - [Terms of use draft](docs/TERMS_DRAFT.md)
 - [Privacy notice draft](docs/PRIVACY_NOTICE_DRAFT.md)
 - [Pre-release checklist](docs/RELEASE_CHECKLIST.md)
+- [Versioned compliance checklist](docs/COMPLIANCE.md)
+- [Crisis safety scenario plan](docs/CRISIS_TEST_PLAN.md)
+- [Synthetic crisis fixtures](docs/crisis_scenarios.json)
 
 These documents are planning drafts, not legal advice or final terms. A disclaimer does not eliminate legal responsibility. A qualified legal professional and an adult responsible for the project must review the actual service, data flows, provider contracts, and launch obligations before public or paid release.
 
