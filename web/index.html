@@ -3,51 +3,92 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101b2b">
-  <meta name="description" content="SYNTRA AI BALENFER — giao diện thử nghiệm trợ lý AI độc lập của SYNTRA GROUP.">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="SYNTRA AI BALENFER — giao diện thử nghiệm trợ lý AI của SYNTRA GROUP.">
   <title>SYNTRA AI BALENFER</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="shell">
+  <main class="app-shell">
     <header class="topbar">
-      <div class="mark">S</div>
-      <div>
-        <h1>SYNTRA AI BALENFER</h1>
-        <p>Unified AI workspace · v0.2.0 preview</p>
-      </div>
-      <span class="status">DEMO</span>
+      <a class="brand" href="./" aria-label="SYNTRA AI BALENFER trang chủ">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-copy">
+          <strong>SYNTRA AI</strong>
+          <small>BALENFER · PREVIEW</small>
+        </span>
+      </a>
+      <div class="topbar-meta"><span class="status-dot"></span><span>Chế độ demo</span></div>
     </header>
 
-    <section class="intro">
-      <p class="eyebrow">SYNTRA GROUP · INDEPENDENT PROJECT</p>
-      <h2>Một không gian cho nhiều tác vụ AI.</h2>
-      <p class="sub">Trò chuyện, học tập và hỗ trợ lập trình trong một giao diện.</p>
-    </section>
-
-    <section class="notice-panel" aria-label="Thông báo quan trọng">
-      <strong>Bản thử nghiệm — chưa phải dịch vụ AI thương mại.</strong>
-      <p>Hiện tại hệ thống chỉ dùng phản hồi demo, chưa kết nối OpenAI, Gemini hay mô hình AI thật. Không nhập mật khẩu, thông tin thanh toán, dữ liệu cá nhân nhạy cảm hoặc tài liệu bí mật.</p>
-      <p>Trong các phiên bản AI thật, câu trả lời có thể sai hoặc thiếu. Hãy kiểm chứng thông tin quan trọng; công cụ không thay thế tư vấn chuyên môn.</p>
-    </section>
-
-    <section class="panel" aria-label="AI chat">
-      <div id="messages" class="messages" aria-live="polite">
-        <div class="bubble assistant">Xin chào. Đây là giao diện thử nghiệm SYNTRA AI BALENFER. Phản hồi hiện tại là demo, chưa được tạo bởi mô hình AI thật.</div>
-      </div>
-      <form id="chat-form">
-        <label for="mode">Chế độ</label>
-        <select id="mode">
-          <option value="general">Tổng quát</option>
-          <option value="coding">Lập trình</option>
-          <option value="study">Học tập</option>
-        </select>
-        <div class="composer">
-          <input id="message" maxlength="4000" placeholder="Nhập tin nhắn..." autocomplete="off" required>
-          <button type="submit">Gửi</button>
+    <section class="workspace" aria-label="Không gian trò chuyện">
+      <aside class="side-panel">
+        <div>
+          <p class="eyebrow">WORKSPACE</p>
+          <h1>Trợ lý AI</h1>
+          <p class="side-description">Một giao diện cho trò chuyện, học tập và lập trình.</p>
         </div>
-        <p id="notice" class="notice">API mặc định: http://127.0.0.1:8000</p>
-      </form>
+        <button id="new-chat" class="new-chat-button" type="button">
+          <span aria-hidden="true">＋</span> Cuộc trò chuyện mới
+        </button>
+        <div class="side-note">
+          <strong>Đang phát triển</strong>
+          <p>BALENFER hiện dùng phản hồi mô phỏng. Mô hình AI thật chưa được kết nối.</p>
+        </div>
+        <div class="side-version">SYNTRA GROUP · v0.2.4 preview</div>
+      </aside>
+
+      <section class="chat-panel" aria-label="Khung chat">
+        <div class="chat-heading">
+          <div>
+            <p class="eyebrow">SYNTRA AI BALENFER</p>
+            <h2>Cuộc trò chuyện</h2>
+          </div>
+          <span class="demo-pill">DEMO</span>
+        </div>
+
+        <div id="messages" class="messages" aria-live="polite" aria-relevant="additions text">
+          <div class="welcome-card">
+            <div class="welcome-symbol" aria-hidden="true">✦</div>
+            <h3>Bạn muốn bắt đầu từ đâu?</h3>
+            <p>Gửi một tin nhắn để thử giao diện SYNTRA AI BALENFER.</p>
+            <div class="suggestions" aria-label="Gợi ý câu hỏi">
+              <button class="suggestion" type="button" data-prompt="Giải thích Python cho người mới bắt đầu.">Học Python cơ bản</button>
+              <button class="suggestion" type="button" data-prompt="Giúp mình tìm lỗi trong đoạn code Python.">Sửa lỗi code</button>
+              <button class="suggestion" type="button" data-prompt="Lập kế hoạch học lập trình trong 7 ngày.">Lập kế hoạch học tập</button>
+            </div>
+          </div>
+        </div>
+
+        <form id="chat-form" class="composer-area">
+          <div class="composer-tools">
+            <label class="mode-label" for="mode">Chế độ làm việc</label>
+            <select id="mode" name="mode">
+              <option value="general">Tổng quát</option>
+              <option value="coding">Lập trình</option>
+              <option value="study">Học tập</option>
+            </select>
+          </div>
+          <div class="composer">
+            <textarea id="message" name="message" rows="1" maxlength="4000"
+              placeholder="Nhập tin nhắn của bạn..." autocomplete="off"
+              aria-label="Nội dung tin nhắn" required></textarea>
+            <button id="send-button" class="send-button" type="submit" aria-label="Gửi tin nhắn">
+              <span>Gửi</span><span aria-hidden="true">↑</span>
+            </button>
+          </div>
+          <div class="composer-footer">
+            <span id="notice" role="status">Demo Provider · Chưa phải AI thật</span>
+            <span id="char-count">0 / 4000</span>
+          </div>
+        </form>
+      </section>
+    </section>
+
+    <section class="safety-notice" aria-label="Thông báo giới hạn">
+      <strong>Lưu ý về bản thử nghiệm:</strong>
+      Không nhập mật khẩu, thông tin thanh toán, dữ liệu cá nhân nhạy cảm hoặc tài liệu bí mật.
+      Câu trả lời demo không phải tư vấn chuyên môn.
     </section>
     <footer>© SYNTRA GROUP · SYNTRA AI BALENFER · Bản thử nghiệm</footer>
   </main>
