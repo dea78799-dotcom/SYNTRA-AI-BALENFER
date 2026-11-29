@@ -9,3 +9,6 @@ __pycache__/
 .idea/
 .gradle/
 build/
+local.properties
+*.jks
+*.keystore
