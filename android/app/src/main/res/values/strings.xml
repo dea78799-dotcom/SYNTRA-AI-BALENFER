@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SYNTRA AI BALENFER</string>
+    <string name="chat_title">Trò chuyện</string>
+    <string name="chat_placeholder">Nhập tin nhắn (tối đa 4.000 ký tự)...</string>
+    <string name="send">Gửi</string>
+    <string name="new_chat">Cuộc trò chuyện mới</string>
+    <string name="demo_notice">Demo Provider · Chưa phải AI thật</string>
+    <string-array name="chat_modes">
+        <item>Tổng quát</item>
+        <item>Lập trình</item>
+        <item>Học tập</item>
+    </string-array>
+</resources>
