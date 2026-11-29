@@ -118,12 +118,14 @@ class MainActivity : Activity() {
             throw IOException("Địa chỉ API chưa hợp lệ. Hãy cấu hình SYNTRA_API_BASE_URL.")
         }
 
-        if (!baseUri.scheme.equals("https", ignoreCase = true) ||
-            baseUri.host.isNullOrBlank() ||
+        val apiScheme = baseUri.scheme.orEmpty()
+        val apiHost = baseUri.host.orEmpty()
+        if (!apiScheme.equals("https", ignoreCase = true) ||
+            apiHost.isBlank() ||
             baseUri.userInfo != null ||
             baseUri.query != null ||
             baseUri.fragment != null ||
-            baseUri.host.endsWith(".invalid", ignoreCase = true)
+            apiHost.endsWith(".invalid", ignoreCase = true)
         ) {
             throw IOException("Chưa cấu hình API HTTPS thật. Backend hiện chưa được triển khai.")
         }
