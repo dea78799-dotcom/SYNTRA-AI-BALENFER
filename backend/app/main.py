@@ -4,17 +4,18 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Literal
+from uuid import UUID, uuid4
 
 from .config import get_settings
 from .provider_registry import create_provider
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 settings = get_settings()
 
 app = FastAPI(
     title="SYNTRA AI BALENFER API",
     version=VERSION,
-    description="Versioned prototype API with provider isolation and privacy-conscious validation.",
+    description="Versioned prototype API with provider isolation, privacy-conscious validation, and ephemeral chat session IDs.",
 )
 
 app.add_middleware(
@@ -45,12 +46,17 @@ class ChatRequest(BaseModel):
         description="User message, trimmed and limited to 4,000 characters.",
     )
     mode: Literal["general", "coding", "study"] = "general"
+    session_id: UUID | None = Field(
+        default=None,
+        description="Optional client session identifier. It is not an authentication token.",
+    )
 
 
 class ChatResponse(BaseModel):
     reply: str
     provider: str
     demo: bool
+    session_id: str
 
 
 @app.exception_handler(RequestValidationError)
@@ -95,6 +101,7 @@ def chat(payload: ChatRequest):
             reply=reply,
             provider=provider.name,
             demo=provider.is_demo,
+            session_id=str(payload.session_id or uuid4()),
         )
     except Exception:
         # Do not return internal exception details or submitted content.
