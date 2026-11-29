@@ -23,7 +23,9 @@ def test_chat_page_exposes_accessible_core_controls():
 def test_chat_client_keeps_api_contract_and_safe_text_rendering():
     js = (WEB / "app.js").read_text(encoding="utf-8")
     assert "/api/v1/chat" in js
-    assert 'JSON.stringify({ message, mode: mode.value })' in js
+    assert "session_id: sessionId" in js
+    assert "sessionId = null" in js
+    assert "sessionId = data.session_id" in js
     assert "bubble.textContent = text" in js
     assert "innerHTML =" not in js
 
