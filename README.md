@@ -1,6 +1,6 @@
 # SYNTRA AI BALENFER
 
-**Version:** 0.3.0 preview  
+**Version:** 0.4.0 preview  
 **Status:** Early prototype — not a public commercial service  
 **Platforms:** Responsive Web + Android client planned  
 **Backend:** Python + FastAPI
@@ -8,12 +8,15 @@
 ## Current scope
 - Responsive chat workspace with a mobile-first layout, multiline composer, mode selection, demo status, and clear-chat action.
 - FastAPI health endpoint and versioned chat endpoint.
-- Strict chat request validation: trimmed message, 4,000-character maximum, and supported modes only.
+- Strict chat request validation: trimmed message, 4,000-character maximum, supported modes only, and optional UUID session ID.
+- Ephemeral session tracking: a new session ID is generated for a conversation and reused by the web client until the user starts a new chat.
+- Session IDs are correlation identifiers only. They are not authentication tokens and do not grant access to private data.
+- No chat history, account data, or session records are persisted by the prototype.
 - Validation errors do not echo submitted message values.
 - Stable response contract and generated OpenAPI documentation.
 - Provider-neutral AI adapter interface; DemoProvider only.
 - Safe configuration through environment variables.
-- Automated backend API and static web-contract tests.
+- Automated backend API, static web-contract, cost-control, and planning-fixture tests.
 - AI safety, privacy-by-design, and legal-readiness planning documents.
 - Provider registry with real providers disabled by default.
 - SQLite daily budget ledger foundation (not connected to paid model calls).
@@ -45,7 +48,7 @@ python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload
-``
+```
 Open `http://127.0.0.1:8000/health` and `http://127.0.0.1:8000/docs`.
 
 ## Run web client
@@ -57,7 +60,7 @@ cd backend
 pip install -r requirements-dev.txt
 python -m pytest -q
 python -m compileall -q app tests
-``
+```
 
 ## Safety and legal readiness
 Read these internal drafts before planning any public release:
@@ -82,6 +85,8 @@ These documents are planning drafts, not legal advice or final terms. A disclaim
 - Add authentication, rate limits, quotas, logging redaction, and abuse controls before public deployment.
 - Do not send private user documents to a model without clear user notice and an appropriate legal basis.
 - Do not execute arbitrary user code on the production host.
+- Session IDs are identifiers, not credentials. Never use them as proof of identity or authorization.
+- Define retention and deletion controls before introducing persistent chat history.
 
 ## Milestones
 - v0.1.0: initial scaffold, API contract, demo UI, tests.
@@ -91,5 +96,6 @@ These documents are planning drafts, not legal advice or final terms. A disclaim
 - v0.2.3 preview: Vivo Y04 target profile and conservative on-device evaluation plan; no model download or runtime integration.
 - v0.2.4 preview: redesigned responsive AI Chat interface and static web-contract tests; still DemoProvider only.
 - v0.3.0 preview: hardened FastAPI chat contract, strict input validation, privacy-conscious validation errors, and expanded automated tests.
+- v0.4.0 preview: ephemeral conversation session IDs across the web/API contract; no persistent chat history or authentication.
 - Next: backend hosting and Android browser/API integration review; real AI remains disabled until resource, safety, privacy, and cost gates are passed.
 - Public launch: only after safety, security, legal, age, operational, and adult-supervisor review.
