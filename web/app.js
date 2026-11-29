@@ -8,6 +8,9 @@ const charCount = document.querySelector("#char-count");
 const sendButton = document.querySelector("#send-button");
 const newChatButton = document.querySelector("#new-chat");
 
+// Ephemeral client state only. No chat messages or session IDs are persisted.
+let sessionId = null;
+
 function scrollToLatest() {
   messages.scrollTop = messages.scrollHeight;
 }
@@ -69,6 +72,7 @@ function renderWelcome() {
 function resetChat() {
   messages.replaceChildren();
   renderWelcome();
+  sessionId = null;
   notice.textContent = "Demo Provider · Chưa phải AI thật";
   input.value = "";
   updateCounter();
@@ -91,7 +95,7 @@ form.addEventListener("submit", async (event) => {
     const response = await fetch(`${API_BASE}/api/v1/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message, mode: mode.value })
+      body: JSON.stringify({ message, mode: mode.value, session_id: sessionId })
     });
     if (!response.ok) {
       throw new Error(`API trả về mã ${response.status}`);
@@ -100,6 +104,10 @@ form.addEventListener("submit", async (event) => {
     if (typeof data.reply !== "string" || !data.reply.trim()) {
       throw new Error("Phản hồi API không đúng định dạng");
     }
+    if (typeof data.session_id !== "string" || !data.session_id) {
+      throw new Error("API không trả về mã phiên hợp lệ");
+    }
+    sessionId = data.session_id;
     pending.remove();
     addMessage(data.reply, "assistant");
     notice.textContent = data.demo
