@@ -1,34 +1,43 @@
 # SYNTRA AI BALENFER
 
-**Version:** 0.4.0 preview  
+**Version:** 0.5.0 preview  
 **Status:** Early prototype — not a public commercial service  
-**Platforms:** Responsive Web + Android client planned  
-**Backend:** Python + FastAPI
+**Platforms:** Responsive Web + native Android (Kotlin)  
+**Backend:** Python + FastAPI; not publicly hosted
 
 ## Current scope
-- Responsive chat workspace with a mobile-first layout, multiline composer, mode selection, demo status, and clear-chat action.
+- Responsive Vietnamese chat workspace for Web.
+- Native Kotlin Android client sharing the same FastAPI chat contract.
 - FastAPI health endpoint and versioned chat endpoint.
 - Strict chat request validation: trimmed message, 4,000-character maximum, supported modes only, and optional UUID session ID.
-- Ephemeral session tracking: a new session ID is generated for a conversation and reused by the web client until the user starts a new chat.
-- Session IDs are correlation identifiers only. They are not authentication tokens and do not grant access to private data.
+- Ephemeral session tracking: a session ID is reused during the current conversation and cleared when a new chat starts.
+- Session IDs are correlation identifiers only, not authentication credentials.
 - No chat history, account data, or session records are persisted by the prototype.
 - Validation errors do not echo submitted message values.
 - Stable response contract and generated OpenAPI documentation.
-- Provider-neutral AI adapter interface; DemoProvider only.
-- Safe configuration through environment variables.
-- Automated backend API, static web-contract, cost-control, and planning-fixture tests.
-- AI safety, privacy-by-design, and legal-readiness planning documents.
-- Provider registry with real providers disabled by default.
-- SQLite daily budget ledger foundation (not connected to paid model calls).
-- Data inventory and future provider-transfer register.
-- Local-model candidate catalog and evaluation gates.
-- Android device evaluation plan targeting the vivo Y04.
+- Provider-neutral adapter interface; DemoProvider only.
+- Automated backend tests, web contract checks, Kotlin unit tests, and Android debug APK build in GitHub Actions.
+- Hosting evaluation for free prototype services; no backend deployment or billing account is enabled.
 
 > The chat endpoint still uses a clearly labeled demo adapter. It does not connect to OpenAI, Gemini, Qwen, or another real AI model. Qwen3-0.6B is documented as an evaluation candidate only; it has not been integrated, downloaded, or benchmarked on the target phone.
 
-## Cost and provider configuration
+## Android client
+The Android project is in `android/`. It targets Android API 26+ and uses JDK 17, Android SDK 35, Gradle 8.9, Kotlin 2.0.21, and Android Gradle Plugin 8.7.3.
 
-Copy `backend/.env.example` to `.env` and review the values before running. `AI_PROVIDER=demo` and `REAL_PROVIDERS_ENABLED=false` are the only supported configuration in this milestone. The SQLite budget ledger is not wired to a paid model call and is not a provider-side spending cap.
+- [Android build and API configuration](android/README.md)
+- [Android source](android/app/src/main/)
+- CI builds a debug APK and uploads it as a temporary workflow artifact after successful tests.
+- The default API URL is `https://api.example.invalid`; this is deliberately not a working server. A real HTTPS API URL must be configured at build time after backend hosting is approved.
+- No provider keys or chat history are stored in the Android app.
+
+## Backend hosting
+- [Free hosting comparison and deployment boundary](docs/BACKEND_HOSTING_EVALUATION.md)
+- GitHub Pages hosts only the static web preview, not the FastAPI backend.
+- Do not create a paid resource, add a payment method, or deploy publicly for this milestone.
+- Any future hosting account and terms must be reviewed by an adult project supervisor.
+
+## Cost and provider configuration
+Copy `backend/.env.example` to `.env` and review the values before running. `AI_PROVIDER=demo` and `REAL_PROVIDERS_ENABLED=false` are the only supported configuration. The SQLite budget ledger is not wired to a paid model call and is not a provider-side spending cap.
 
 Model weights may be available under a license without an inference API fee, but local inference still consumes device resources. Hosting, bandwidth, storage, and electricity may cost money. SYNTRA does not promise unlimited zero-cost service.
 
@@ -38,7 +47,7 @@ Model weights may be available under a license without an inference API fee, but
 - [Android device evaluation — Vivo Y04](docs/ANDROID_DEVICE_EVALUATION.md)
 - [Android device profile](docs/android_device_profile.json)
 
-The primary lightweight candidate is Qwen3-0.6B. The ggml-org GGUF repository lists a Q4_0 file at approximately 429 MB. That is the model file size, not the total RAM requirement. The vivo Y04 is officially listed with T7225 and several RAM/storage variants; the exact variant in use has not yet been confirmed. No download or device test is authorized by this milestone.
+The primary lightweight candidate is Qwen3-0.6B. A model file's download size is not the same as its runtime memory requirement. No download, device test, or model integration is part of v0.5.0.
 
 ## Run backend
 ```bash
@@ -54,7 +63,18 @@ Open `http://127.0.0.1:8000/health` and `http://127.0.0.1:8000/docs`.
 ## Run web client
 Open `web/index.html` in a browser. Set `window.SYNTRA_API_BASE` before loading `app.js` if the API is hosted elsewhere. The default address is local development only.
 
-## Test
+## Build Android
+From `android/` with JDK 17, Android SDK 35, and Gradle 8.9 installed:
+```bash
+gradle --no-daemon :app:testDebugUnitTest :app:assembleDebug
+```
+Configure a real HTTPS API host only after it has been reviewed and deployed:
+```bash
+gradle --no-daemon -PSYNTRA_API_BASE_URL=https://your-approved-api-host :app:assembleDebug
+```
+The API base URL is public configuration, not a secret. Never embed provider credentials in the APK.
+
+## Test backend
 ```bash
 cd backend
 pip install -r requirements-dev.txt
@@ -73,29 +93,26 @@ Read these internal drafts before planning any public release:
 - [Synthetic crisis fixtures](docs/crisis_scenarios.json)
 - [Data inventory](docs/DATA_INVENTORY.md)
 - [Cost-control design](docs/COST_CONTROL.md)
-- [Model selection](docs/MODEL_SELECTION.md)
-- [Android device evaluation](docs/ANDROID_DEVICE_EVALUATION.md)
+- [Architecture decisions](docs/ARCHITECTURE.md)
 
-These documents are planning drafts, not legal advice or final terms. A disclaimer does not eliminate legal responsibility. A qualified legal professional and an adult responsible for the project must review the actual service, data flows, model licenses, provider contracts, and launch obligations before public or paid release.
+These documents are planning drafts, not legal advice or final terms. An adult responsible for the project and qualified professionals must review actual service behavior, data flows, model licenses, provider contracts, and launch obligations before public or paid release.
 
 ## Security baseline
-- Never commit API keys, passwords, service-role keys, or `.env` files.
-- Keep provider secrets on the backend only.
+- Never commit API keys, passwords, service-role keys, signing keys, or `.env` files.
+- Keep provider secrets exclusively on the backend.
 - Configure production CORS to exact trusted origins.
-- Add authentication, rate limits, quotas, logging redaction, and abuse controls before public deployment.
+- Add authentication, rate limits, quotas, log redaction, and abuse controls before public deployment.
 - Do not send private user documents to a model without clear user notice and an appropriate legal basis.
 - Do not execute arbitrary user code on the production host.
-- Session IDs are identifiers, not credentials. Never use them as proof of identity or authorization.
+- Session IDs are identifiers, not credentials.
 - Define retention and deletion controls before introducing persistent chat history.
+- Android cleartext HTTP is disabled; use HTTPS only.
 
 ## Milestones
 - v0.1.0: initial scaffold, API contract, demo UI, tests.
-- v0.2.0 preview: safety and privacy planning documents.
-- v0.2.1 preview: provider registry, budget ledger foundation, and data inventory.
-- v0.2.2 preview: local model candidate selection and test gates; no real model integration.
-- v0.2.3 preview: Vivo Y04 target profile and conservative on-device evaluation plan; no model download or runtime integration.
-- v0.2.4 preview: redesigned responsive AI Chat interface and static web-contract tests; still DemoProvider only.
-- v0.3.0 preview: hardened FastAPI chat contract, strict input validation, privacy-conscious validation errors, and expanded automated tests.
-- v0.4.0 preview: ephemeral conversation session IDs across the web/API contract; no persistent chat history or authentication.
-- Next: backend hosting and Android browser/API integration review; real AI remains disabled until resource, safety, privacy, and cost gates are passed.
+- v0.2.0–v0.2.4: safety/privacy planning, provider registry, model evaluation gates, device profile, responsive web preview.
+- v0.3.0: hardened FastAPI chat contract and expanded automated tests.
+- v0.4.0: ephemeral conversation session IDs across web/API; no persistent history or authentication.
+- v0.5.0 preview: native Kotlin Android chat client, shared API contract, HTTPS-only networking, session lifecycle tests, Android CI build, and free-hosting evaluation.
+- Next: verify Android CI and APK artifact, then conduct a supervised physical-device test. Backend hosting remains unconfigured; real AI remains disabled.
 - Public launch: only after safety, security, legal, age, operational, and adult-supervisor review.
