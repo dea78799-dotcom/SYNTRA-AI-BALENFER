@@ -20,7 +20,6 @@ android {
         versionCode = 5
         versionName = "0.5.0"
         buildConfigField("String", "API_BASE_URL", "\"$configuredApiBaseUrl\"")
-        testInstrumentationRunner = "android.test.InstrumentationTestRunner"
     }
 
     buildFeatures {
